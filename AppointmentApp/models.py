@@ -48,4 +48,6 @@ validators=[FileExtensionValidator(["pdf"])]
     patient = models.ForeignKey(
     "AccountApp.Patient", on_delete=models.CASCADE
     )
+    def __str__(self):
+        return f"{self.patient} - {self.doctor} ({self.appointment_date:%d/%m/%Y %H:%M})"
     

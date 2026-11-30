@@ -10,6 +10,9 @@ class User(AbstractUser):
 
 class Specialty(models.Model):
     name = models.CharField(max_length=100)
+    class Meta:
+        verbose_name = 'Specialty'
+        verbose_name_plural = 'Specialties'
     def __str__(self):
         return self.name
 
