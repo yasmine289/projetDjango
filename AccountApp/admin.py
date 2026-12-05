@@ -1,5 +1,6 @@
 from django.contrib import admin
 from .models import User, Doctor, Patient, Specialty
+
 # Register your models here.
 @admin.register(User)
 class UserAdminPerso(admin.ModelAdmin):
@@ -16,6 +17,10 @@ class UserAdminPerso(admin.ModelAdmin):
 
 @admin.register(Doctor)
 class DoctorAdminPerso(admin.ModelAdmin):
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.set_password(obj.password)
+        super().save_model(request, obj, form, change)
     list_display = (
         'id', 'username', 'license_number',
         'phone', 'first_name', 'last_name',
