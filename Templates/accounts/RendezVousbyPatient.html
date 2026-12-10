@@ -1,0 +1,15 @@
+<h1>RDV de {{ patient.username }}</h1>
+{% for d in listerendezvous %}
+<p>{{ d.reason }} - {{ d.appointment_date }}
+{{ d.status }}</p>
+{% if d.status == 'PENDING' %}
+<a href="{% url 'updateRDVByPatient' d.id %}">
+Modifier RDV</a>
+{% else %}
+----
+{% endif %}
+<a href="{% url 'deleteRDVByPatient' d.id %}">
+Supprimer RDV</a>
+{% empty %}
+<p>Aucun rendez-vous</p>
+{% endfor %}
